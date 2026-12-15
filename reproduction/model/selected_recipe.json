@@ -1,0 +1,7 @@
+{
+  "config_id": "ENET_008",
+  "family_id": "ENET",
+  "preproc_id": "SNV",
+  "tie_rank": "8",
+  "params_json": "{\"alpha\":0,\"lambda\":0.01}"
+}

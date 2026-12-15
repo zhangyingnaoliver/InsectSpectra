@@ -1,0 +1,7 @@
+﻿spectrum_id,prediction,time_kind,time_unit,time_origin,outside_training_target_range
+000,-0.125,elapsed,d,adult emergence,True
+001,0,elapsed,d,adult emergence,True
+002,0.500,elapsed,d,adult emergence,True
+003,1,elapsed,d,adult emergence,False
+004,79.0,elapsed,d,adult emergence,False
+005,79.000000000000000001,elapsed,d,adult emergence,True

@@ -1,0 +1,10 @@
+{
+  "time_kind": "relative_sampling_day",
+  "time_unit": "day_index",
+  "time_origin": "study start",
+  "minimum_training_time": -2,
+  "maximum_training_time": 5,
+  "selected_family": "ENET",
+  "selected_config": "ENET_008",
+  "synthetic": true
+}

@@ -1,0 +1,37 @@
+﻿component,version tested,purpose,licence label or reference (check supplier terms),source
+Python,3.12.16,runtime,PSF licence and included notices,https://www.python.org/
+numpy,2.3.5,application,BSD-3-Clause and bundled library notices,https://numpy.org/
+R,R version 4.6.0 (2026-04-24 ucrt),statistical runtime,"GPL-2 | GPL-3, see R licence notices",https://www.r-project.org/
+class,7.3-23,R distribution / recommended,GPL-2 | GPL-3,https://cran.r-project.org/
+codetools,0.2-20,R distribution / recommended,GPL,https://cran.r-project.org/
+data.table,1.18.4,R package,MPL-2.0 | file LICENSE,https://cran.r-project.org/package=data.table
+digest,0.6.39,R package,GPL (>= 2),https://cran.r-project.org/package=digest
+e1071,1.7-17,R package,GPL-2 | GPL-3,https://cran.r-project.org/package=e1071
+foreach,1.5.2,R package,Apache License (== 2.0),https://cran.r-project.org/package=foreach
+glmnet,5.0,R package,GPL-2,https://cran.r-project.org/package=glmnet
+graphics,4.6.0,R distribution / recommended,Part of R 4.6.0,https://cran.r-project.org/
+grDevices,4.6.0,R distribution / recommended,Part of R 4.6.0,https://cran.r-project.org/
+grid,4.6.0,R distribution / recommended,Part of R 4.6.0,https://cran.r-project.org/
+iterators,1.0.14,R package,Apache License (== 2.0),https://cran.r-project.org/package=iterators
+jsonlite,2.0.0,R package,MIT + file LICENSE,https://cran.r-project.org/package=jsonlite
+lattice,0.22-9,R distribution / recommended,GPL (>= 2),https://cran.r-project.org/
+MASS,7.3-65,R distribution / recommended,GPL-2 | GPL-3,https://cran.r-project.org/
+Matrix,1.7-5,R distribution / recommended,GPL (>= 2) | file LICENCE,https://cran.r-project.org/
+methods,4.6.0,R distribution / recommended,Part of R 4.6.0,https://cran.r-project.org/
+nnet,7.3-20,R distribution / recommended,GPL-2 | GPL-3,https://cran.r-project.org/
+pls,2.9-0,R package,GPL-2,https://cran.r-project.org/package=pls
+proxy,0.4-29,R package,GPL-2 | GPL-3,https://cran.r-project.org/package=proxy
+randomForest,4.7-1.2,R package,GPL (>= 2),https://cran.r-project.org/package=randomForest
+Rcpp,1.1.1-1.1,R package,GPL (>= 2),https://cran.r-project.org/package=Rcpp
+shape,1.4.6.1,R package,GPL (>= 3),https://cran.r-project.org/package=shape
+signal,1.8-1,R package,GPL-2,https://cran.r-project.org/package=signal
+splines,4.6.0,R distribution / recommended,Part of R 4.6.0,https://cran.r-project.org/
+stats,4.6.0,R distribution / recommended,Part of R 4.6.0,https://cran.r-project.org/
+survival,3.8-6,R distribution / recommended,LGPL (>= 2),https://cran.r-project.org/
+utils,4.6.0,R distribution / recommended,Part of R 4.6.0,https://cran.r-project.org/
+xgboost,3.2.1.1,R package,Apache License (== 2.0) | file LICENSE,https://cran.r-project.org/package=xgboost
+charset-normalizer,3.5.3,figure generation,MIT,https://pypi.org/project/charset-normalizer/
+pillow,13.0.0,figure generation,MIT-CMU,https://pypi.org/project/pillow/
+pypdfium2,5.13.0,figure generation,"BSD-3-Clause, Apache-2.0, dependency licenses",https://pypi.org/project/pypdfium2/
+reportlab,4.4.9,figure generation,"BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc.",https://pypi.org/project/reportlab/
+Arial and Arial Bold,see font hashes,figure generation,separately licensed fonts,https://learn.microsoft.com/en-us/typography/font-list/arial

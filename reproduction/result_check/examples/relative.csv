@@ -1,0 +1,4 @@
+﻿spectrum_id,prediction,time_kind,time_unit,time_origin,outside_training_target_range
+000,-3,relative_sampling_day,day_index,study start,True
+001,-1,relative_sampling_day,day_index,study start,False
+002,6,relative_sampling_day,day_index,study start,True

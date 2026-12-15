@@ -1,0 +1,53 @@
+{
+  "project_id": "Cx2318_Paper_A",
+  "run_name": "Cx2318_V1_Paper_Protocol_A",
+  "synthetic": false,
+  "organism": "Culex pipiens pipiens",
+  "time_kind": "elapsed",
+  "time_origin": "adult emergence",
+  "time_unit": "d",
+  "group_basis": "verified_source",
+  "design": "group_holdout",
+  "seed": 20261213,
+  "family_order": [
+    "PLSR",
+    "ENET",
+    "SVR",
+    "RF",
+    "XGB",
+    "ANN"
+  ],
+  "near_optimal_fraction": 0.01,
+  "window": [
+    900,
+    1800
+  ],
+  "axis_atol": 1e-06,
+  "spacing_atol": 1e-06,
+  "axis_unit": "cm^-1",
+  "signal_unit": "absorbance",
+  "n_features_full": 1800,
+  "n_features_selected": 449,
+  "development_n": 1522,
+  "holdout_n": 174,
+  "max_inner_fits": 243,
+  "scheduled_nonbaseline_inner_fits": 243,
+  "group_count": 3,
+  "minimum_training_time": 1.0,
+  "maximum_training_time": 79.0,
+  "folds": [
+    {
+      "scope": "FINAL",
+      "development_rows": 1522,
+      "assessment_rows": 0,
+      "inner_folds": 3
+    }
+  ],
+  "index_policy": "Randomized group order; balance development strata by equal-width time bins; inner bins recomputed in each outer-train only. Holdout allocated without outcome values.",
+  "selection": "Complete inner OOF RMSE, then family choice within relative 1% of minimum; Mean diagnostic only.",
+  "acquisition": {
+    "instrument": "Bruker Alpha II FT-IR spectrometer with Bruker Platinum ATR Unit A225 (diamond ATR crystal)",
+    "evidence": "Carmichael et al. (2026), DOI 10.1186/s13071-026-07776-5, Methods / Mid-infrared spectroscopy, p. 5. The study reports 24 scans averaged at 4 cm^-1 instrumental resolution.",
+    "source": null
+  }
+}

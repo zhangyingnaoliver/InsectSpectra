@@ -1,0 +1,102 @@
+{
+  "model_available": true,
+  "selected_family": "ENET",
+  "selected_config": "ENET_008",
+  "model_sha256": "9eb22a7d1026a18e5c11c17ffe07e8cc300eb0b6d27f48b6797065d6ebfa4ae6",
+  "decisions": [
+    {
+      "scope": "FINAL",
+      "object": "PLSR",
+      "family_id": "PLSR",
+      "config_id": "PLSR_008",
+      "inner_rmse": 19.9348327238992,
+      "status": "locked"
+    },
+    {
+      "scope": "FINAL",
+      "object": "ENET",
+      "family_id": "ENET",
+      "config_id": "ENET_008",
+      "inner_rmse": 14.6129146848684,
+      "status": "locked"
+    },
+    {
+      "scope": "FINAL",
+      "object": "SVR",
+      "family_id": "SVR",
+      "config_id": "SVR_024",
+      "inner_rmse": 22.0352844941556,
+      "status": "locked"
+    },
+    {
+      "scope": "FINAL",
+      "object": "RF",
+      "family_id": "RF",
+      "config_id": "RF_006",
+      "inner_rmse": 20.1221418639653,
+      "status": "locked"
+    },
+    {
+      "scope": "FINAL",
+      "object": "XGB",
+      "family_id": "XGB",
+      "config_id": "XGB_012",
+      "inner_rmse": 19.2905358823366,
+      "status": "locked"
+    },
+    {
+      "scope": "FINAL",
+      "object": "ANN",
+      "family_id": "ANN",
+      "config_id": "ANN_001",
+      "inner_rmse": 22.4868051850762,
+      "status": "locked"
+    },
+    {
+      "scope": "FINAL",
+      "object": "MEAN",
+      "family_id": "MEAN",
+      "config_id": "MEAN_001",
+      "inner_rmse": null,
+      "status": "locked"
+    },
+    {
+      "scope": "FINAL",
+      "object": "SELECTOR",
+      "family_id": "ENET",
+      "config_id": "ENET_008",
+      "inner_rmse": 14.6129146848684,
+      "status": "locked"
+    }
+  ],
+  "refit_status": [
+    {
+      "family_id": "PLSR",
+      "ok": true
+    },
+    {
+      "family_id": "ENET",
+      "ok": true
+    },
+    {
+      "family_id": "SVR",
+      "ok": true
+    },
+    {
+      "family_id": "RF",
+      "ok": true
+    },
+    {
+      "family_id": "XGB",
+      "ok": true
+    },
+    {
+      "family_id": "ANN",
+      "ok": true
+    },
+    {
+      "family_id": "MEAN",
+      "ok": true
+    }
+  ]
+}

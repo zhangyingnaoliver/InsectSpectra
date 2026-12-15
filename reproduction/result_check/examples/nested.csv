@@ -1,0 +1,7 @@
+﻿scope,repeat_id,outer_fold,object,observation_id,family_id,config_id,predicted,status,scheme
+R1O1,1,1,ENET,001,ENET,ENET_008,1.5,ok,group_nested
+R1O1,1,1,SELECTOR,001,ENET,ENET_008,1.5,ok,group_nested
+R1O2,1,2,ENET,002,ENET,ENET_008,1.5,ok,group_nested
+R1O2,1,2,SELECTOR,002,ENET,ENET_008,1.5,ok,group_nested
+R2O1,2,1,ENET,001,ENET,ENET_008,1.5,ok,group_nested
+R2O1,2,1,SELECTOR,001,ENET,ENET_008,1.5,ok,group_nested

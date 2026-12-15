@@ -1,0 +1,2 @@
+# Preserve exact bytes for the pinned manifests, including mixed line endings.
+* -text

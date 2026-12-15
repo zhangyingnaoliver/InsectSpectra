@@ -1,0 +1,28 @@
+{
+  "design": "group_nested",
+  "inner_folds": 2,
+  "outer_folds": 2,
+  "repeats": 1,
+  "allow_fold_reduction": true,
+  "seed": 20261210,
+  "spacing_atol": 1e-06,
+  "grid_budget": "smoke_two",
+  "preset": "complete",
+  "families": [
+    "PLSR",
+    "ENET",
+    "SVR",
+    "RF",
+    "XGB",
+    "ANN"
+  ],
+  "preprocessing": [
+    "RAW",
+    "D2_11_SNV"
+  ],
+  "u2_run": "../demo-prepared",
+  "accepted_group_basis": "verified_source",
+  "window": null,
+  "name": "Synthetic_G6_Nested",
+  "notes": "六族各两个参数设置（若网格本身更小则取可用设置）×两种表示，用于检验候选完整性、SG、逐层选择及ANN初始化。"
+}

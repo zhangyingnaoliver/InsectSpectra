@@ -1,0 +1,67 @@
+{
+  "contract_version": "U1.0",
+  "project_id": "Cx2318_Paper_A_unlabelled",
+  "purpose": "Separate input for future prediction only. No outcome supplied.",
+  "synthetic": false,
+  "mode": "predict_input",
+  "input": {
+    "type": "matrix_csv",
+    "spectra": "spectra.csv",
+    "axis": "axis.csv",
+    "grain": "single_spectrum",
+    "id_column": "spectrum_id",
+    "metadata_id_column": "spectrum_id",
+    "matrix_columns": "wavenumber_text",
+    "axis_column": "wavenumber_cm-1",
+    "axis_position_column": "spectral_column_1based",
+    "axis_unit": "cm^-1",
+    "signal_unit": "absorbance",
+    "source_axis_order": "descending",
+    "canonical_axis_order": "ascending",
+    "reverse_descending_at_import": "only_if_declared_reverse_axis_and_all_signal_columns",
+    "numeric_encoding": "float64",
+    "preprocessing_applied": false,
+    "metadata_columns": {
+      "observation_id": "observation_id",
+      "group_id": "group_id"
+    }
+  },
+  "observations": {
+    "spectrum_id": "spectrum_id",
+    "sample": "sample_id",
+    "aggregate_within": "observation_id",
+    "group": "group_id",
+    "group_evidence": "group_basis",
+    "unknown_memberships": "keep_unresolved_no_automatic_pooling"
+  },
+  "qc": {
+    "reject_nonfinite": true,
+    "constant_trace": "flag_no_snv",
+    "flags": "report",
+    "require_decision_reason": true
+  },
+  "evaluation": {
+    "design": "input_validation_only",
+    "group_key": "group_id",
+    "models_to_fit": []
+  },
+  "external_source": {
+    "authors": "Carmichael, R. and Pondeville, E. (2026), University of Glasgow",
+    "title": "Mid-infrared spectroscopy and supervised machine learning can determine age class of arboviral vector Culex pipiens",
+    "doi": "10.5525/gla.researchdata.2318",
+    "url": "https://researchdata.gla.ac.uk/2318/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "selection": "P1.2 PREDICT_ONLY. No time fields.",
+    "conversion": "Original absorbance. Reverse axis and signal together during import.",
+    "source_sha256": {
+      "Unseen_8AC.csv": "056d98d5095493ae72d77f34ac2fb7922ebe44e58ee25d9728fd7408056ee99c"
+    }
+  },
+  "notes": "One observation per published adult female spectrum. Scans have already been averaged. Row IDs do not establish individual independence. Group evidence applies to the published cohorts only.",
+  "acquisition": {
+    "instrument": "Bruker Alpha II FT-IR spectrometer with Bruker Platinum ATR Unit A225 (diamond ATR crystal)",
+    "evidence": "Carmichael et al. (2026), DOI 10.1186/s13071-026-07776-5, Methods / Mid-infrared spectroscopy, p. 5. The study reports 24 scans averaged at 4 cm^-1 instrumental resolution."
+  },
+  "collection_audit_optional": "collection.csv"
+}

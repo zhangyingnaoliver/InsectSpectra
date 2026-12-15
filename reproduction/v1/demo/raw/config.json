@@ -1,0 +1,72 @@
+{
+  "contract_version": "U1.0",
+  "project_id": "SIM-U3-24x4",
+  "purpose": "purely synthetic grouping, numerical fitting and recovery fixture",
+  "mode": "training_input",
+  "synthetic": true,
+  "input": {
+    "type": "matrix_csv",
+    "spectra": "spectra.csv",
+    "axis": "axis.csv",
+    "metadata": "metadata.csv",
+    "grain": "single_spectrum",
+    "id_column": "spectrum_id",
+    "axis_column": "wavenumber_cm_1",
+    "feature_key_column": "feature_id",
+    "axis_unit": "cm^-1",
+    "signal_unit": "absorbance",
+    "source_axis_order": "ascending",
+    "canonical_axis_order": "ascending",
+    "reverse_descending_at_import": "only_if_declared_reverse_axis_and_all_signal_columns",
+    "prediction_axis_match": "check_order_then_coordinates",
+    "axis_match_abs_tol_cm_1": 1e-06,
+    "numeric_encoding": "float64",
+    "preprocessing_applied": false
+  },
+  "time": {
+    "input_mode": "elapsed",
+    "value_field": "time_value",
+    "unit_field": "time_unit",
+    "origin_field": "time_origin",
+    "output_unit": "d",
+    "unit_factors_to_days": {
+      "d": 1,
+      "h": 0.041666666666666664
+    },
+    "minimum_age": 0,
+    "index_to_time": "prohibited",
+    "time_kind": "elapsed",
+    "display_target": "羽化后时间（天）",
+    "first_record_code": null,
+    "first_record_target": null
+  },
+  "observations": {
+    "spectrum_id": "spectrum_id",
+    "sample": "sample_id",
+    "aggregate_within": "observation_id",
+    "group": "group_id",
+    "group_evidence": "group_basis",
+    "membership_evidence": "Known synthetic source/visit/technical member mapping.",
+    "unknown_memberships": "keep_unresolved_no_automatic_pooling",
+    "mixed_grains": "separate_imports_check_member_overlap",
+    "aggregate": "equal_weights_per_admitted_member"
+  },
+  "qc": {
+    "reject_nonfinite": true,
+    "constant_trace": "flag_no_snv",
+    "flags": "report",
+    "status_codes": [
+      "included",
+      "held",
+      "excluded"
+    ],
+    "require_decision_reason": true
+  },
+  "evaluation": {
+    "design": "input_validation_only",
+    "seed": null,
+    "group_key": "group_id",
+    "models_to_fit": []
+  },
+  "notes": "项目模板指向A示例。用于真实项目时更换输入、分组和时间定义，删除模拟身份需有实测根据。U2/U3实现读取；U1只冻结契约；本例不训练。"
+}

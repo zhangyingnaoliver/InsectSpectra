@@ -1,0 +1,180 @@
+{
+  "R": "R version 4.6.0 (2026-04-24 ucrt)",
+  "platform": "x86_64-w64-mingw32",
+  "libraries": [],
+  "missing": [],
+  "packages": {
+    "class": {
+      "version": "7.3-23",
+      "license": "GPL-2 | GPL-3",
+      "build_linking_to": {}
+    },
+    "codetools": {
+      "version": "0.2-20",
+      "license": "GPL",
+      "build_linking_to": {}
+    },
+    "data.table": {
+      "version": "1.18.4",
+      "license": "MPL-2.0 | file LICENSE",
+      "build_linking_to": {}
+    },
+    "digest": {
+      "version": "0.6.39",
+      "license": "GPL (>= 2)",
+      "build_linking_to": {}
+    },
+    "e1071": {
+      "version": "1.7-17",
+      "license": "GPL-2 | GPL-3",
+      "build_linking_to": {}
+    },
+    "foreach": {
+      "version": "1.5.2",
+      "license": "Apache License (== 2.0)",
+      "build_linking_to": {}
+    },
+    "glmnet": {
+      "version": "5.0",
+      "license": "GPL-2",
+      "build_linking_to": "RcppEigen, Rcpp"
+    },
+    "graphics": {
+      "version": "4.6.0",
+      "license": "Part of R 4.6.0",
+      "build_linking_to": {}
+    },
+    "grDevices": {
+      "version": "4.6.0",
+      "license": "Part of R 4.6.0",
+      "build_linking_to": {}
+    },
+    "grid": {
+      "version": "4.6.0",
+      "license": "Part of R 4.6.0",
+      "build_linking_to": {}
+    },
+    "iterators": {
+      "version": "1.0.14",
+      "license": "Apache License (== 2.0)",
+      "build_linking_to": {}
+    },
+    "jsonlite": {
+      "version": "2.0.0",
+      "license": "MIT + file LICENSE",
+      "build_linking_to": {}
+    },
+    "lattice": {
+      "version": "0.22-9",
+      "license": "GPL (>= 2)",
+      "build_linking_to": {}
+    },
+    "MASS": {
+      "version": "7.3-65",
+      "license": "GPL-2 | GPL-3",
+      "build_linking_to": {}
+    },
+    "Matrix": {
+      "version": "1.7-5",
+      "license": "GPL (>= 2) | file LICENCE",
+      "build_linking_to": {}
+    },
+    "methods": {
+      "version": "4.6.0",
+      "license": "Part of R 4.6.0",
+      "build_linking_to": {}
+    },
+    "nnet": {
+      "version": "7.3-20",
+      "license": "GPL-2 | GPL-3",
+      "build_linking_to": {}
+    },
+    "pls": {
+      "version": "2.9-0",
+      "license": "GPL-2",
+      "build_linking_to": {}
+    },
+    "proxy": {
+      "version": "0.4-29",
+      "license": "GPL-2 | GPL-3",
+      "build_linking_to": {}
+    },
+    "randomForest": {
+      "version": "4.7-1.2",
+      "license": "GPL (>= 2)",
+      "build_linking_to": {}
+    },
+    "Rcpp": {
+      "version": "1.1.1-1.1",
+      "license": "GPL (>= 2)",
+      "build_linking_to": {}
+    },
+    "shape": {
+      "version": "1.4.6.1",
+      "license": "GPL (>= 3)",
+      "build_linking_to": {}
+    },
+    "signal": {
+      "version": "1.8-1",
+      "license": "GPL-2",
+      "build_linking_to": {}
+    },
+    "splines": {
+      "version": "4.6.0",
+      "license": "Part of R 4.6.0",
+      "build_linking_to": {}
+    },
+    "stats": {
+      "version": "4.6.0",
+      "license": "Part of R 4.6.0",
+      "build_linking_to": {}
+    },
+    "survival": {
+      "version": "3.8-6",
+      "license": "LGPL (>= 2)",
+      "build_linking_to": {}
+    },
+    "utils": {
+      "version": "4.6.0",
+      "license": "Part of R 4.6.0",
+      "build_linking_to": {}
+    },
+    "xgboost": {
+      "version": "3.2.1.1",
+      "license": "Apache License (== 2.0) | file LICENSE",
+      "build_linking_to": {}
+    }
+  },
+  "session": [
+    "R version 4.6.0 (2026-04-24 ucrt)",
+    "Platform: x86_64-w64-mingw32/x64",
+    "Running under: Windows 11 x64 (build 26300)",
+    "",
+    "Matrix products: default",
+    "  LAPACK version 3.12.1",
+    "",
+    "locale:",
+    "[1] LC_COLLATE=English_United States.utf8 ",
+    "[2] LC_CTYPE=English_United States.utf8   ",
+    "[3] LC_MONETARY=English_United States.utf8",
+    "[4] LC_NUMERIC=C                          ",
+    "[5] LC_TIME=English_United States.utf8    ",
+    "",
+    "time zone: Asia/Shanghai",
+    "tzcode source: internal",
+    "",
+    "attached base packages:",
+    "[1] stats     graphics  grDevices utils     datasets  methods   base     ",
+    "",
+    "loaded via a namespace (and not attached):",
+    " [1] digest_0.6.39        codetools_0.2-20     signal_1.8-1        ",
+    " [4] shape_1.4.6.1        Matrix_1.7-5         lattice_0.22-9      ",
+    " [7] nnet_7.3-20          e1071_1.7-17         splines_4.6.0       ",
+    "[10] iterators_1.0.14     randomForest_4.7-1.2 foreach_1.5.2       ",
+    "[13] grid_4.6.0           data.table_1.18.4    proxy_0.4-29        ",
+    "[16] class_7.3-23         compiler_4.6.0       xgboost_3.2.1.1     ",
+    "[19] tools_4.6.0          Rcpp_1.1.1-1.1       survival_3.8-6      ",
+    "[22] pls_2.9-0            jsonlite_2.0.0       glmnet_5.0          ",
+    "[25] MASS_7.3-65         "
+  ]
+}

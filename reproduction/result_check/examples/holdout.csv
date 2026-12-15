@@ -1,0 +1,3 @@
+﻿scope,repeat_id,outer_fold,object,observation_id,family_id,config_id,predicted,status,scheme
+HOLDOUT,1,holdout,ENET,001,ENET,ENET_008,-2.000,ok,group_holdout
+HOLDOUT,1,holdout,SELECTOR,001,ENET,ENET_008,-2.000,ok,group_holdout

@@ -1,0 +1,30 @@
+{
+  "project_id": "Cx2318_Paper_A",
+  "organism": "Culex pipiens pipiens",
+  "time_origin": "adult emergence",
+  "time_kind": "elapsed",
+  "time_unit": "d",
+  "group_basis": "verified_source",
+  "axis_unit": "cm^-1",
+  "signal_unit": "absorbance",
+  "minimum_training_time": 1.0,
+  "maximum_training_time": 79.0,
+  "n_features_full": 1800,
+  "n_features_selected": 449,
+  "development_n": 1522,
+  "group_count": 3,
+  "window": [
+    900,
+    1800
+  ],
+  "selected_family": "ENET",
+  "selected_config": "ENET_008",
+  "source_grid_sha256": "c50de33f00a32c5bded7359d7e5df328bad25400f4ffb63397d3f2b478a38b30",
+  "source_settings_sha256": "1e894a12ac9d275d1092278477981e55215bf5f704b7b6d99edb1bbfd2b92808",
+  "interpretation": "Predictions use the recorded population, target definition and measurement scale. Input has no observed y.",
+  "acquisition": {
+    "instrument": "Bruker Alpha II FT-IR spectrometer with Bruker Platinum ATR Unit A225 (diamond ATR crystal)",
+    "evidence": "Carmichael et al. (2026), DOI 10.1186/s13071-026-07776-5, Methods / Mid-infrared spectroscopy, p. 5. The study reports 24 scans averaged at 4 cm^-1 instrumental resolution.",
+    "source": null
+  }
+}

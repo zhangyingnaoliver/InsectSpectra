@@ -1,0 +1,29 @@
+昆虫发育光谱分析与时间预测软件 V1.0
+InsectSpectra V1.0。入口为 insect_spectra.py，旧名 insect_time.py 仍可调用相同功能。
+本包在 Windows 本地完成数据准备、训练、模型比较及无标签预测。为保持原包校验值不变，请在解压后的 reproduction 目录打开 PowerShell，将 v1 复制到包外未使用的目录，再按下文操作。复制后的工作副本不用于核对原包。
+  Copy-Item -LiteralPath .\v1 -Destination ..\..\InsectSpectra_work -Recurse
+  Set-Location -LiteralPath ..\..\InsectSpectra_work
+输出目录须为新目录。模拟示例可训练，论文主例仅回放已保存的模型。主例回放及分组、计分范围见原目录的 README.zh-CN.md。
+
+运行环境
+使用Python 3.12.16、NumPy 2.3.5与R 4.6.0实施数值验收。Python可使用独立虚拟环境。R按versions.json中的版本提供pls、e1071、glmnet、randomForest、xgboost、nnet、signal、jsonlite、digest及其依赖；本包不附带Python、R或第三方包。已有R库时，将Rscript加入PATH；非默认包库可用SPECTRA_R_LIBS指向，或放在解压目录的R_library中。每次训练与预测启动独立R进程。
+示例（已安装Python 3.12时，在PowerShell运行）：
+  py -3.12 -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+  $python = '.\.venv\Scripts\python.exe'
+  & $python insect_spectra.py doctor --out 环境检查.json
+如本机使用其他路径，可将 $python 设为对应解释器完整路径，并用 $env:SPECTRA_RSCRIPT 指定Rscript.exe。doctor会列出与验收环境不同的版本或缺失的包，匹配时退出码为0。
+
+先运行自带模拟项目
+  & $python insect_spectra.py prepare --config demo/raw/config.json --out demo-prepared
+  & $python insect_spectra.py train --config demo/train.json --out demo-trained
+  & $python insect_spectra.py predict --model demo-trained/model --spectra demo/unlabelled/batch.csv --axis demo/unlabelled/axis.csv --axis-unit 'cm^-1' --signal-unit absorbance --out demo-predictions
+本例的分组和时间标签由模拟设计给定。预测的三行用于接口核对。训练、模型选择及错误原因可查demo-trained/fit，完整运行记录在receipt.json，预测结果在demo-predictions/predictions.csv。
+
+改为自己的项目
+将demo/raw中的配置、吸光度矩阵、光谱轴、采样记录替换为同一昆虫队列的真实数据。标准矩阵首列spectrum_id，其他列名和顺序与轴表中的feature_id相符。用原始实验记录注明单位、时间起点、技术重复及共同来源。有实验记录时可在数据准备配置填写 acquisition.instrument（仪器名称和型号）与 acquisition.evidence（可核查的实验记录或文献位置）。这两项随模型保存；未提供时保留为空。技术重复先按观测归并，已知同源观测在每一层验证始终同组。来源仅有编码证据时可做编码级评价。来源不清的数据先保留质控与时间覆盖。采样日序与自羽化、化蛹等事件起算的历时分别解释。
+在训练配置中把u2_run改成数据准备输出路径（相对于训练配置），设定家族、预处理、有限候选、折数、种子和评价方式。训练时可选按组嵌套交叉验证，或先锁定留出组再在开发组选择。示例为六族，常用四族为PLSR、ENET、SVR、RF，六族另含XGB、浅层ANN；Mean始终是训练均值参照。候选排序与比较规则写入运行结果。
+模型包保存完整谱轴与变换、模型对象、目标定义、适用物种、训练范围、所选配置和校验清单。预测前核实采集仪器、制备条件及目标起点与训练项目相符；未知条件应保留说明。待预测矩阵只需ID和原吸光度列。可选 --organism 与 --time-origin 显式检查适用对象。预测超出训练目标范围时会标记，不作裁切。
+
+证据范围
+示例数据是模拟数据。软件的跨队列使用方式是为新队列建立和核验自己的模型。论文中的指定科研结果应引用相应冻结方案与记录。使用范围见仓库中 reproduction/NOTICE.md，代码许可见根目录 Licence.txt。

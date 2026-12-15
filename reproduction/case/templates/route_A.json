@@ -1,0 +1,38 @@
+{
+  "name": "Cx2318_V1_Paper_Protocol_A",
+  "u2_run": "prepared/labeled",
+  "u2_manifest_sha256": "991745a3a83638990bcad84f294d367699517633700d43f49a586cf41bdde34e",
+  "design": "group_holdout",
+  "holdout": {
+    "group_ids": [
+      "UNSEEN"
+    ]
+  },
+  "accepted_group_basis": "verified_source",
+  "inner_folds": 3,
+  "repeats": 1,
+  "allow_fold_reduction": false,
+  "seed": 20261213,
+  "spacing_atol": 1e-06,
+  "window": [
+    900,
+    1800
+  ],
+  "preset": "complete",
+  "grid_budget": "generic_full",
+  "families": [
+    "PLSR",
+    "ENET",
+    "SVR",
+    "RF",
+    "XGB",
+    "ANN"
+  ],
+  "preprocessing": [
+    "RAW",
+    "SNV",
+    "D2_11_SNV"
+  ],
+  "max_inner_fits": 243,
+  "notes": "P1.2 approved subset. R1-R3 development. One later batch with 174 scorable spectra. 20 unresolved labels use a separate prediction-only branch. No family substitution, outcome-driven exclusion or tuning after assessment."
+}

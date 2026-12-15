@@ -1,0 +1,10 @@
+{
+  "time_kind": "elapsed",
+  "time_unit": "d",
+  "time_origin": "adult emergence",
+  "minimum_training_time": 1,
+  "maximum_training_time": 79,
+  "selected_family": "ENET",
+  "selected_config": "ENET_008",
+  "synthetic": true
+}
