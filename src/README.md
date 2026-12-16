@@ -1,7 +1,7 @@
-# InsectSpectra (insect_spectra.py) for predicting insect age from mid-infrared spectra with source-grouped validation
+# InsectSpectra user and reproducibility guide
 **InsectSpectra V1.0 · Windows x64**  
 昆虫发育光谱分析与时间预测软件 V1.0 · Independent result_check 0.1.0  
-[中文说明](README.zh-CN.md) · [Attribution](CITATION.md) · [Use and scope](NOTICE.md) · [MIT](../Licence.txt)
+[中文说明](README.zh-CN.md) · [Attribution](CITATION.md) · [Use and scope](NOTICE.md) · [MIT](../LICENSE.txt)
 
 This bundle reproduces the worked example up to input preparation, split reconstruction and saved-model prediction. The small synthetic example includes training. The study model is never refitted by the replay command. See sources.csv for the four other studies assessed with RC1.
 
@@ -11,9 +11,15 @@ Our regression analysis compared 81 configurations in three folds defined by rea
 
 Of the other four RC1 studies, one reached prediction without improving on the mean baseline. Three stopped before fitting because the grouping evidence did not support validation. DPT and MZZ conversion took place outside the application.
 
+## Working with your own data
+
+1. Run doctor to check dependencies. Use prepare with a CSV absorbance matrix, an axis and metadata. A bounded OMNIC SPA reader is also available. Technical replicates are combined by observation. Elapsed time in hours or days can be checked against timestamps. A relative sampling day has a separate definition and does not establish age since emergence. If group provenance is unclear, review quality and time coverage before drawing conclusions across sources.
+2. Use train for grouped nested cross-validation or reserve groups in advance and select within the development groups. Keep observations from the same source together. Options include raw spectra, standard normal variate (SNV) and Savitzky–Golay second derivatives with 11- or 21-point windows followed by SNV. Compare PLSR, ENET, SVR, RF, XGB and shallow ANN under a finite grid with a training-mean reference. The 81 candidates are specific to the worked example. Each example exercises a subset of the available options.
+3. Inspect fit logs, out-of-fold predictions, selections, evaluation tables and the saved model and axis. For unlabelled inputs, predict checks the axis and units, retains signed values and flags estimates outside the training target range. The independent result_check tool provides additional checks. Training and validation evidence must suit the new cohort.
+
 ## 1. Check the files and the evaluation table
 
-Obtain a trusted copy of the exact version. If a separate archive checksum is supplied, verify it before using the code and model. Unpack it to a short path, open PowerShell in reproduction and keep this directory intact. Run all examples from that folder. Each path beginning with ..\..\ leads outside the whole repository. Use a new directory for each output. Use normal Python without optimization. Do not rely on the internal file list to authenticate a download.
+Obtain a trusted copy of the exact version. If a separate archive checksum is supplied, verify it before using the code and model. Unpack it to a short path, open PowerShell in src and keep this directory intact. Run all examples from that folder. Each path beginning with ..\..\ leads outside the whole repository. Use a new directory for each output. Use normal Python without optimization. Do not rely on the internal file list to authenticate a download.
 
 A tested installation used Python 3.12.16 and NumPy 2.3.5. Use an existing matching interpreter in place of the example virtual environment if preferred. The first two checks use only the Python standard library.
 
@@ -41,7 +47,7 @@ $env:OMP_NUM_THREADS = '1'
 & $py -B -X utf8 reproduce.py demo --out ..\..\demo
 ```
 
-The demo uses v1/demo/train.json. Expect 165 successful fits, 768 evaluation rows and three predictions on unlabelled spectra. Inspect v1/demo-trained/fit and v1/demo-predictions under the output directory. The diagnostic plot may differ in colour rendering. Use the numeric results to compare runs. Simulated spectra test the interface only.
+The demo uses v1/demo/train.json. The summary field `fits` counts 165 successful log entries. Of these, 162 are model fitting tasks and three are mean baseline calculations. The 27 ANN tasks use 81 initialisations in total. Eight output labels for each of 96 observations give 768 evaluation rows, including the baseline and SELECTOR. A separate call predicts three unlabelled spectra. Inspect v1/demo-trained/fit and v1/demo-predictions under the output directory. The diagnostic plot may differ in colour rendering. Use the numeric results to compare runs. Simulated spectra test the interface only.
 
 ## 3. Reconstruct the public case and replay the saved model
 
@@ -60,7 +66,30 @@ The script prepares two branches and runs case/refreeze_case.py. The template us
 
 Both prediction calls receive spectra, the axis and model information without reference ages. The driver checks IDs, signed outputs, range flags and the historical evaluation, then computes RMSE on 174 rows. See scored, separate, check_scored, check_separate and summary.json. The maximum allowed absolute prediction difference is 1e-10 days in this pinned replay. Expected RMSE is 12.975 days, compared with 18.975 for the development mean. Keep all 13 negative values. These are invalid as individual ages. The original outside_training_target_range uses the development interval 1–79 days. The companion check_negative_elapsed applies only to elapsed time. A prediction of 0.5 day is below that interval and nonnegative. Neither flag changes a prediction or its score.
 
-## 4. Rebuild tables or both figures and tables
+### Optional independent training
+
+After the replay above, run the following command separately from the same src directory in the same environment. It reads the reconstructed configuration and trains all six families in a fresh output directory. The bundled model stays intact. Compare the splits and candidates in frozen and the fit logs and selections in fit. The original design evaluated 81 configurations in three folds, giving 243 configuration–fold pairs. This count excludes final refits and counts each ANN task once regardless of initialisations. Report a new training run separately from replay.
+
+```powershell
+& $py -B -X utf8 ..\..\replay\v1\insect_spectra.py train --config ..\..\replay\public\route_A.rebound.json --out ..\..\fresh_fit
+```
+
+### Ridge solver sensitivity and interpretation
+
+The selected ENET_008 recipe applies SNV to each spectrum over 449 points. Each fit centres the feature columns and response on its training subset and scales them by their centred root mean squares. Gaussian coordinate descent in glmnet 5.0 (naive) uses an intercept with internal standardisation disabled. For α = 0 the λ path runs through 100, 10, 1, 0.1 and 0.01, taking the last value. The original stopping threshold is 1e-7. The pass budget of maxit = 100000 applies to the full λ path. The program checks the return code and availability of the target λ. These checks impose no bound on per-record differences from a direct solution.
+
+A separate post hoc analysis kept the 1,522 development records and three folds fixed. It recomputed six pure ridge candidates, reused checked out-of-fold results for 75 others and reapplied the original selection rule. All four settings selected ENET_008. At thresholds of 1e-7, 1e-9 and 1e-11 and with a direct singular value decomposition (SVD) solution to the same objective, the respective pooled out-of-fold RMSEs for ENET_008 were 14.613, 14.799, 14.817 and 14.813 days. The numbers of eligible candidates were 81, 81, 80 and 81. In fold R3, ENET_007 overtook ENET_008 at 1e-9 and with SVD. At 1e-11, ENET_007 failed to converge at the target λ of 0.01 in all three folds. Each fit reported jerr = −5 and npasses = 100001. We excluded that configuration at this threshold without substituting another λ.
+
+After locking the development selection, we compared archived and SVD estimates on the 174 later records. The median absolute difference was 0.661 days and the maximum was 4.182 days. Differences exceeded one day in 54 records and two days in 12. Three estimates changed sign. The two solutions yielded 13 and 12 negative estimates, respectively. Negative values count in scoring but cannot represent valid ages. The archived model had lower RMSE than the mean reference in five of nine reference-age groups. The original scores stand. The comparison describes numerical sensitivity only and did not guide tuning. Replay does not run this analysis. V1.0 has no SVD solver option for ridge regression.
+
+## 4. Rebuild the archived V1.0 displays
+
+The commands below reproduce a fixed set of earlier examples. The archived captions, citation numbers, labels and selection of tables belong to that set. The revised paper uses separate artwork and table layouts.
+
+- The workflow drawing summarises the same application. The paper separates outer-fold evaluation from selection and refitting on all development groups.
+- The age plot uses display/Fig2_scored174.csv and display/Fig2_days.csv. The paper uses the same signed predictions and biases for nine reconstructed ages. Point offsets, colours, labels and layout may differ. Neither plot includes the 20 prediction-only records.
+- The archived Table 2 and Table S3 report model errors and errors by age. The archived Table S4 lists the 13 negative predictions individually. The paper groups them by age. Use observation IDs or the family and metric names to compare values.
+- The table scripts combine stored summaries and explanatory text. They do not run the separate coefficient and solver checks described in the revised supplement. The ridge comparison above is a summary of that independent analysis.
 
 The first command needs only Python. The remaining commands use a separate graphics environment and licensed Arial regular and bold fonts. Set FIG_FONT_DIR if they are outside the Windows Fonts folder. Compare font_sha256.json for byte-level checks.
 

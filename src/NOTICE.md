@@ -2,7 +2,7 @@
 
 ## Code and documentation
 
-The [MIT licence](../Licence.txt) applies to the original InsectSpectra code and its associated software documentation, including the Python and R application, result_check, reproduction scripts and the R scripts inside model. Preserve the copyright and licence notices. The bounded SPA reader credits SpectroChemPy's public OMNIC format documentation. No vendor certification or endorsement is implied.
+The [MIT licence](../LICENSE.txt) applies to the original InsectSpectra code and its associated software documentation, including the Python and R application, result_check, reproduction scripts and the R scripts inside model. Preserve the copyright and licence notices. The bounded SPA reader credits SpectroChemPy's public OMNIC format documentation. No vendor certification or endorsement is implied.
 
 ## Research materials and dependencies
 
@@ -13,7 +13,7 @@ The [MIT licence](../Licence.txt) applies to the original InsectSpectra code and
 
 ## 中文说明
 
-[MIT 许可](../Licence.txt)适用于 InsectSpectra 自有程序及随附软件文档，包括 Python 与 R 应用、result_check、复现脚本及 model 下的 R 脚本。应保留版权及许可声明。有限的 SPA 读取功能保留 SpectroChemPy 公开 OMNIC 格式说明的来源信息，不代表厂商认证或背书。
+[MIT 许可](../LICENSE.txt)适用于 InsectSpectra 自有程序及随附软件文档，包括 Python 与 R 应用、result_check、复现脚本及 model 下的 R 脚本。应保留版权及许可声明。有限的 SPA 读取功能保留 SpectroChemPy 公开 OMNIC 格式说明的来源信息，不代表厂商认证或背书。
 
 v1/demo 和 result_check/examples 的合成输入用于功能测试，观测值为模拟数据。B02 保存模型、谱轴、参数与元数据、模板、预测表、绘图输入及脚本内历史摘要供主例复现使用。这些材料与自有软件代码分开管理，未统一授予额外复用许可。其他用途或再次分发须核对相应条款并取得所需许可。
 

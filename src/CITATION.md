@@ -8,11 +8,6 @@ Zhang, Yingna (2026). *InsectSpectra* (V1.0) [Computer software]. When citing a 
 
 [Version record / 版本记录](../CHANGELOG.md) · [Use and scope / 使用范围](NOTICE.md)
 
-## Associated manuscript / 相关稿件
-
-InsectSpectra (insect_spectra.py) for predicting insect age from mid-infrared spectra with source-grouped validation  
-InsectSpectra（insect_spectra.py）——基于中红外光谱预测昆虫日龄并按样本来源分组验证
-
 ## Public source for the worked example / 主例公开数据
 
 Ryan Carmichael and Emilie Pondeville (2026). *Mid-infrared spectroscopy and supervised machine learning can determine age class of arboviral vector Culex pipiens.* University of Glasgow. [Dataset](https://doi.org/10.5525/gla.researchdata.2318) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Research article by Carmichael et al.](https://doi.org/10.1186/s13071-026-07776-5).
